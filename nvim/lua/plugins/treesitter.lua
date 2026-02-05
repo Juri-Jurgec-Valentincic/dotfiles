@@ -2,6 +2,7 @@ return {
 	{
 		"nvim-treesitter/nvim-treesitter",
 		build = ":TSUpdate",
+		branch = "master",
 		event = { "BufReadPre", "BufNewFile" },
 		config = function()
 			local configs = require("nvim-treesitter.configs")
@@ -55,8 +56,8 @@ return {
 					"toml",
 					"scss",
 				},
-				sync_install = false,
-				auto_install = false,
+				sync_install = true,
+				auto_install = true,
 				highlight = { enable = true, disable = { "jinja" } },
 				indent = { enable = true },
 				autotag = { enable = true },
