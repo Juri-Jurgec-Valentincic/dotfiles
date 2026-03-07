@@ -38,3 +38,6 @@ opt.foldminlines = 8
 -- spelling
 opt.spell = true
 opt.spelllang = { "en" }
+
+opt.autowrite = true
+

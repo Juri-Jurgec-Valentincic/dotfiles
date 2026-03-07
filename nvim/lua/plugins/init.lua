@@ -65,4 +65,15 @@ return {
 		"tpope/vim-surround",
 		event = "VeryLazy",
 	},
+	{
+		{
+			"akinsho/toggleterm.nvim",
+			version = "*",
+			opts = {
+				size = 20,
+				insert_mapping = false,
+				open_mapping = "<C-x>",
+			},
+		},
+	},
 }
