@@ -50,49 +50,51 @@ return {
 			},
 			auto_update = true,
 		})
-		local lspconfig = require("lspconfig")
 		local coq = require("coq")
 		-- Lua ls setup
-		lspconfig.lua_ls.setup(coq.lsp_ensure_capabilities({
-			on_init = function(client)
-				if client.workspace_folders then
-					local path = client.workspace_folders[1].name
-					if vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc") then
-						return
+		vim.lsp.config(
+			"lua_ls",
+			coq.lsp_ensure_capabilities({
+				on_init = function(client)
+					if client.workspace_folders then
+						local path = client.workspace_folders[1].name
+						if vim.uv.fs_stat(path .. "/.luarc.json") or vim.uv.fs_stat(path .. "/.luarc.jsonc") then
+							return
+						end
 					end
-				end
 
-				client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
-					runtime = {
-						-- Tell the language server which version of Lua you're using
-						-- (most likely LuaJIT in the case of Neovim)
-						version = "LuaJIT",
-					},
-					-- Make the server aware of Neovim runtime files
-					workspace = {
-						checkThirdParty = false,
-						library = {
-							vim.env.VIMRUNTIME,
-							-- Depending on the usage, you might want to add additional paths here.
-							-- "${3rd}/luv/library"
-							-- "${3rd}/busted/library",
+					client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
+						runtime = {
+							-- Tell the language server which version of Lua you're using
+							-- (most likely LuaJIT in the case of Neovim)
+							version = "LuaJIT",
 						},
-						-- or pull in all of 'runtimepath'. NOTE: this is a lot slower and will cause issues when working on your own configuration (see https://github.com/neovim/nvim-lspconfig/issues/3189)
-						-- library = vim.api.nvim_get_runtime_file("", true)
-					},
-				})
-			end,
-			settings = {
-				Lua = {},
-			},
-		}))
-		require("lspconfig").clangd.setup(coq.lsp_ensure_capabilities())
-		require("lspconfig").pyright.setup(coq.lsp_ensure_capabilities())
-		require("lspconfig").html.setup(coq.lsp_ensure_capabilities())
-		require("lspconfig").ts_ls.setup(coq.lsp_ensure_capabilities())
-		require("lspconfig").cssls.setup(coq.lsp_ensure_capabilities())
-		require("lspconfig").jinja_lsp.setup(coq.lsp_ensure_capabilities())
-		require("lspconfig").sqls.setup(coq.lsp_ensure_capabilities({
+						-- Make the server aware of Neovim runtime files
+						workspace = {
+							checkThirdParty = false,
+							library = {
+								vim.env.VIMRUNTIME,
+								-- Depending on the usage, you might want to add additional paths here.
+								-- "${3rd}/luv/library"
+								-- "${3rd}/busted/library",
+							},
+							-- or pull in all of 'runtimepath'. NOTE: this is a lot slower and will cause issues when working on your own configuration (see https://github.com/neovim/nvim-lspconfig/issues/3189)
+							-- library = vim.api.nvim_get_runtime_file("", true)
+						},
+					})
+				end,
+				settings = {
+					Lua = {},
+				},
+			})
+		)
+		vim.lsp.config("clangd", coq.lsp_ensure_capabilities())
+		vim.lsp.config("pyright",coq.lsp_ensure_capabilities())
+		vim.lsp.config("html",coq.lsp_ensure_capabilities())
+		vim.lsp.config("ts_ls",coq.lsp_ensure_capabilities())
+		vim.lsp.config("cssls",coq.lsp_ensure_capabilities())
+		vim.lsp.config("jinja_lsp",coq.lsp_ensure_capabilities())
+		vim.lsp.config("sqls",coq.lsp_ensure_capabilities({
 			on_attach = function(client, bufnr)
 				require("sqls").on_attach(client, bufnr) -- require sqls.nvim
 			end,
