@@ -1,10 +1,4 @@
 return {
-	{ -- Auto pairs
-		"windwp/nvim-autopairs",
-		event = "InsertEnter",
-		config = true,
-		opts = { check_ts = true, map_bs = false, map_cr = false },
-	},
 	{
 		"ellisonleao/gruvbox.nvim",
 		priority = 1000,
@@ -60,6 +54,7 @@ return {
 	{ "tpope/vim-fugitive" },
 	{ "tpope/vim-endwise" },
 	{ "tpope/vim-eunuch" },
+	{ "vim-polyglot/vim-polyglot" },
 	{ "lepture/vim-jinja" },
 	{
 		"tpope/vim-surround",
