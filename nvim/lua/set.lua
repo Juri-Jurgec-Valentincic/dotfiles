@@ -63,7 +63,7 @@ vim.keymap.set("t", "<C-\\>", "<C-\\><C-n>", {
 	desc = "Exit terminal mode",
 })
 
-vim.keymap.set({ "i" }, "<S-Esc>", require("blink.cmp").hide)
+vim.keymap.set({ "i" }, "<leader>lq", require("blink.cmp").hide, { desc = "LSP quit compleating" })
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "help",
 	callback = function()

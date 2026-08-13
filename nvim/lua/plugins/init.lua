@@ -22,6 +22,7 @@ return {
 			options = {
 				diagnostics = "nvim_lsp",
 				separator_style = "slant",
+				numners = "bufer_id",
 				hover = {
 					enabled = true,
 					delay = 200,
@@ -33,10 +34,8 @@ return {
 	{
 		"Crysthamus/nvim-file-operations",
 		dependencies = {
-			-- Uncomment whichever supported plugin(s) you use
 			"nvim-tree/nvim-tree.lua",
 			-- "nvim-neo-tree/neo-tree.nvim",
-			-- "simonmclean/triptych.nvim"
 		},
 		config = function()
 			require("nvim-file-operations").setup()

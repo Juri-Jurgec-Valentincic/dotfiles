@@ -31,9 +31,9 @@ return {
 				},
 
 				completion = {
-					documentation = { auto_show = false },
+					documentation = { auto_show = true, auto_show_delay_ms = 300 },
 					accept = { auto_brackets = { enabled = true } },
-					menu = { draw = { treesitter = { "lsp" } } },
+					menu = { draw = { treesitter = { "lsp" } }, max_height = 20 },
 				},
 				sources = { default = { "lsp", "path", "snippets", "buffer" } },
 				fuzzy = { implementation = "rust" },
@@ -178,8 +178,9 @@ return {
 					vim.lsp.buf.definition,
 					{ buffer = ev.buf, desc = "lsp go to definition" }
 				)
-				vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Show documentation" })
+				vim.keymap.set("n", "ld", vim.lsp.buf.hover, { desc = "LSP Show documentation" })
 				vim.keymap.set("n", "<leader>li", vim.lsp.buf.implementation, { desc = "lsp go to implemntation" })
+				vim.keymap.set("n", "<leader>ll", vim.lsp.buf.implementation, { desc = "force open lsp completion" })
 				vim.keymap.set("n", "<leader>lh", vim.lsp.buf.signature_help, { desc = "lsp show signature help" })
 				vim.keymap.set("n", "<leader>lr", vim.lsp.buf.references, { desc = "lsp show references" })
 				vim.keymap.set("n", "<space>wa", vim.lsp.buf.add_workspace_folder, { desc = "lsp add buf to worspace" })
@@ -204,8 +205,15 @@ return {
 		vim.diagnostic.config({
 			virtual_lines = false,
 			virtual_text = false,
-			signs = false,
 			underline = false,
+			signs = {
+				text = {
+					[vim.diagnostic.severity.ERROR] = "󰅚",
+					[vim.diagnostic.severity.WARN] = "󰀪",
+					[vim.diagnostic.severity.HINT] = "󰌶",
+					[vim.diagnostic.severity.INFO] = "󰋽",
+				},
+			},
 		})
 	end,
 }
