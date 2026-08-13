@@ -1,10 +1,14 @@
 return {
 	"mfussenegger/nvim-lint",
+	event = {
+		"BufReadPre",
+		"BufNewFile",
+	},
 	config = function()
 		require("lint").linters_by_ft = {
 			cpp = { "cpplint", "trivy" },
 			c = { "trivy" },
-			python = { "bandit" },
+			python = { "bandit", "ruff" },
 			make = { "checkmake" },
 			cmake = { "cmakelint" },
 			jinja = { "djlint" },

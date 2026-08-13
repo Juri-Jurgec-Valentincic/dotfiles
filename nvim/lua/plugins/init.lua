@@ -20,22 +20,14 @@ return {
 		dependencies = "nvim-tree/nvim-web-devicons",
 		opts = {
 			options = {
-				mode = "tabs",
+				diagnostics = "nvim_lsp",
 				separator_style = "slant",
+				hover = {
+					enabled = true,
+					delay = 200,
+					reveal = { "close" },
+				},
 			},
-		},
-	},
-	{
-		"stevearc/dressing.nvim",
-		event = "VeryLazy",
-	},
-	{
-		"lukas-reineke/indent-blankline.nvim",
-		main = "ibl",
-		---@module "ibl"
-		---@type ibl.config
-		opts = {
-			scope = { enabled = true, highlight = { "Function", "Label" } },
 		},
 	},
 	{
@@ -60,15 +52,45 @@ return {
 		"tpope/vim-surround",
 		event = "VeryLazy",
 	},
+	{},
+	{ "lewis6991/gitsigns.nvim" },
 	{
-		{
-			"akinsho/toggleterm.nvim",
-			version = "*",
-			opts = {
-				size = 20,
-				insert_mapping = false,
-				open_mapping = "<C-x>",
-			},
+		"catgoose/nvim-colorizer.lua",
+		event = "BufReadPre",
+		opts = { parsers = { css = true } },
+	},
+	{
+		"olimorris/persisted.nvim",
+		event = "BufReadPre", -- Ensure the plugin loads only when a buffer has been loaded
+		opts = {
+			autoload = false,
+			should_save = function()
+				if vim.fn.getcwd() == vim.fn.expand("~") then
+					return false
+				end
+				local file_count = 0
+
+				for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+					if
+						vim.api.nvim_buf_is_valid(buf)
+						and vim.bo[buf].buflisted
+						and vim.bo[buf].buftype == ""
+						and vim.api.nvim_buf_get_name(buf) ~= ""
+					then
+						file_count = 1 + file_count
+					end
+				end
+				return file_count > 0
+			end,
 		},
 	},
+	{
+		"windwp/nvim-autopairs",
+		event = "InsertEnter",
+		config = true,
+		opts = {
+			check_ts = true,
+		},
+	},
+	{ "alec-gibson/nvim-tetris" },
 }

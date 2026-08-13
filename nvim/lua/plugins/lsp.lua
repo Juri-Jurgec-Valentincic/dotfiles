@@ -24,30 +24,18 @@ return {
 			---@module 'blink.cmp'
 			---@type blink.cmp.Config
 			opts = {
-				-- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
-				-- 'super-tab' for mappings similar to vscode (tab to accept)
-				-- 'enter' for enter to accept
-				-- 'none' for no mappings
-				--
-				-- All presets have the following mappings:
-				-- C-space: Open menu or open docs if already open
-				-- C-n/C-p or Up/Down: Select next/previous item
-				-- C-e: Hide menu
-				-- C-k: Toggle signature help (if signature.enabled = true)
-				--
-				-- See :h blink-cmp-config-keymap for defining your own keymap
-				keymap = { preset = "enter" },
+				keymap = {
+					preset = "enter",
+					["<Tab>"] = { "snippet_forward", "select_next", "fallback" },
+					["<S-Tab>"] = { "snippet_backward", "select_prev", "fallback" },
+				},
 
-				-- (Default) Only show the documentation popup when manually triggered
-				completion = { documentation = { auto_show = false } },
-
-				-- (Default) list of enabled providers defined so that you can extend it
-				-- elsewhere in your config, without redefining it, due to `opts_extend`
+				completion = {
+					documentation = { auto_show = false },
+					accept = { auto_brackets = { enabled = true } },
+					menu = { draw = { treesitter = { "lsp" } } },
+				},
 				sources = { default = { "lsp", "path", "snippets", "buffer" } },
-
-				-- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
-				-- You may use a lua implementation instead by using `implementation = "lua"`
-				-- See the fuzzy documentation for more information
 				fuzzy = { implementation = "rust" },
 			},
 		},
@@ -72,8 +60,7 @@ return {
 		require("mason-tool-installer").setup({
 			ensure_installed = {
 				"clang-format",
-				"isort",
-				"black",
+				"ruff",
 				"stylua",
 				"lua_ls",
 				"clangd",
@@ -83,14 +70,16 @@ return {
 				"checkmake",
 				"cmakelint",
 				"sqlfluff",
-				"pyright",
+				"basedpyright",
 				"typescript-language-server",
 				"css-lsp",
 				"jinja-lsp",
 				"djlint",
 				"bash-language-server",
-				-- "ansible-language-server",
-				-- "ansible-lint"
+				"awk-language-server",
+				"ansible-language-server",
+				"ansible-lint",
+				"beautysh",
 			},
 			auto_update = true,
 		})
@@ -135,8 +124,8 @@ return {
 		vim.lsp.enable("lua_ls")
 		vim.lsp.config("clangd", blink.get_lsp_capabilities())
 		vim.lsp.enable("clangd")
-		vim.lsp.config("pyright", blink.get_lsp_capabilities())
-		vim.lsp.enable("pyright")
+		vim.lsp.config("basedpyright", blink.get_lsp_capabilities())
+		vim.lsp.enable("basedpyright")
 		vim.lsp.config("html", blink.get_lsp_capabilities())
 		vim.lsp.enable("html")
 		vim.lsp.config("ts_ls", blink.get_lsp_capabilities())
@@ -147,7 +136,10 @@ return {
 		vim.lsp.enable("jinja_lsp")
 		vim.lsp.config("bash-language-server", blink.get_lsp_capabilities())
 		vim.lsp.enable("bash-language-server")
-		-- vim.lsp.config("ansible-language-server", coq.lsp_ensure_capabilities())
+		vim.lsp.config("awk-language-server", blink.get_lsp_capabilities())
+		vim.lsp.enable("awk-language-server")
+		vim.lsp.config("ansible-language-server", blink.get_lsp_capabilities())
+		vim.lsp.enable("ansible-language-server")
 		vim.lsp.config(
 			"sqls",
 			blink.get_lsp_capabilities({

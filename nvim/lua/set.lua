@@ -15,7 +15,8 @@ opt.autoindent = true
 opt.wrap = false
 
 -- Undo file
-opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
+vim.fn.mkdir(vim.fn.stdpath("state") .. "/undo", "p")
+opt.undodir = vim.fn.stdpath("state") .. "/undo"
 opt.undofile = true
 
 opt.ignorecase = true
@@ -25,10 +26,9 @@ opt.termguicolors = true
 opt.background = "dark"
 
 -- Minimal number of screen lines to keep above and below the cursor.
-opt.scrolloff = 6
+opt.scrolloff = 10
 
-opt.updatetime = 50
-opt.colorcolumn = "80"
+opt.updatetime = 1000
 opt.tildeop = true
 
 -- folds
@@ -41,3 +41,9 @@ opt.spelllang = { "en" }
 
 opt.autowrite = true
 
+-- cursorline
+opt.cursorline = true
+opt.cursorcolumn = true
+
+opt.sessionoptions:remove("blank")
+vim.keymap.set({ "n", "i" }, "<C-s>", "<cmd>w<cr>", { desc = "Save buffer" })

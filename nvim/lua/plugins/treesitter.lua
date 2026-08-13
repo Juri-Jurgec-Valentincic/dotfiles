@@ -55,10 +55,12 @@ return {
 					"yaml",
 					"toml",
 					"scss",
+					"jinja",
+					"jinja_inline",
 				},
 				sync_install = true,
 				auto_install = true,
-				highlight = { enable = true, disable = { "jinja" } },
+				highlight = { enable = true },
 				indent = { enable = true },
 				autotag = { enable = true },
 				incremental_selection = {
@@ -92,6 +94,17 @@ return {
 			})
 			vim.opt.foldmethod = "expr"
 			vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = { "yaml", "yaml.ansible" },
+				callback = function()
+					vim.treesitter.start()
+				end,
+			})
+			vim.filetype.add({
+				pattern = {
+					[".*/ansible/.*%.ya?ml"] = "yaml.ansible",
+				},
+			})
 		end,
 	},
 	{

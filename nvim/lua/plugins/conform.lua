@@ -5,7 +5,7 @@ return {
 			lua = { "stylua" },
 			cpp = { "clang-format" },
 			c = { "clang-format" },
-			python = { "isort", "black" },
+			python = { "ruff" },
 			javascript = { "prettier" },
 			css = { "prettier" },
 			html = { "prettier" },
@@ -17,6 +17,7 @@ return {
 			sql = { "sqlfluff" },
 			jinja = { "djlint" },
 			scss = { "prettier" },
+			bash = { "beuatysh" },
 		},
 		format_on_save = {
 			-- These options will be passed to conform.format()
