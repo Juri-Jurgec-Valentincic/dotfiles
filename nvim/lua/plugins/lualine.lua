@@ -17,7 +17,7 @@ return {
 		})
 		lualine.setup({
 			options = {
-				theme = "gruvbox_material",
+				theme = "gruvbox-material",
 			},
 			sections = {
 				lualine_a = { "mode" },

@@ -159,6 +159,9 @@ return {
 			})
 		)
 		vim.lsp.enable("sqls")
+		vim.lsp.config("*", {
+			capabilities = require("nvim-file-operations.config").default_capabilities(),
+		})
 
 		vim.api.nvim_create_autocmd("LspAttach", {
 			group = vim.api.nvim_create_augroup("UserLspConfig", {}),

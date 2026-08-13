@@ -45,5 +45,5 @@ opt.autowrite = true
 opt.cursorline = true
 opt.cursorcolumn = true
 
-opt.sessionoptions:remove("blank")
+opt.sessionoptions = "buffers,curdir,folds,globals,tabpages,winpos,winsize"
 vim.keymap.set({ "n", "i" }, "<C-s>", "<cmd>w<cr>", { desc = "Save buffer" })

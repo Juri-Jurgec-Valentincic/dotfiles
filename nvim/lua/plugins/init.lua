@@ -31,12 +31,16 @@ return {
 		},
 	},
 	{
-		"antosha417/nvim-lsp-file-operations",
+		"Crysthamus/nvim-file-operations",
 		dependencies = {
-			"nvim-lua/plenary.nvim",
+			-- Uncomment whichever supported plugin(s) you use
 			"nvim-tree/nvim-tree.lua",
+			-- "nvim-neo-tree/neo-tree.nvim",
+			-- "simonmclean/triptych.nvim"
 		},
-		opts = {},
+		config = function()
+			require("nvim-file-operations").setup()
+		end,
 	},
 	{
 		"Civitasv/cmake-tools.nvim",
@@ -83,6 +87,19 @@ return {
 				return file_count > 0
 			end,
 		},
+		config = function(_, opts)
+			require("persisted").setup(opts)
+
+			-- Don't save the nvim-tree window in sessions
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "PersistedSavePre",
+				callback = function()
+					if package.loaded["nvim-tree.api"] then
+						require("nvim-tree.api").tree.close()
+					end
+				end,
+			})
+		end,
 	},
 	{
 		"windwp/nvim-autopairs",
@@ -93,4 +110,12 @@ return {
 		},
 	},
 	{ "alec-gibson/nvim-tetris" },
+	{
+		"jiaoshijie/undotree",
+		dependencies = "nvim-lua/plenary.nvim",
+		config = true,
+		keys = { -- load the plugin only when using it's keybinding:
+			{ "<leader>u", "<cmd>lua require('undotree').toggle()<cr>" },
+		},
+	},
 }
