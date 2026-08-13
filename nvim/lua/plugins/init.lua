@@ -22,7 +22,7 @@ return {
 			options = {
 				diagnostics = "nvim_lsp",
 				separator_style = "slant",
-				numners = "bufer_id",
+				numbers = "bufer_id",
 				hover = {
 					enabled = true,
 					delay = 200,
