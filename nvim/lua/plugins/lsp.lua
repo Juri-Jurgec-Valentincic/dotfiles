@@ -40,12 +40,6 @@ return {
 			},
 		},
 	},
-	init = function()
-		vim.g.coq_settings = {
-			auto_start = true, -- if you want to start COQ at startup
-			-- Your COQ settings here
-		}
-	end,
 	config = function()
 		require("mason").setup({
 			ui = {
@@ -206,6 +200,12 @@ return {
 					vim.cmd("lsp restart")
 				end, { desc = "LSP restart" })
 			end,
+		})
+		vim.diagnostic.config({
+			virtual_lines = false,
+			virtual_text = false,
+			signs = false,
+			underline = false,
 		})
 	end,
 }

@@ -22,6 +22,7 @@ return {
 			{ "<leader>f", group = "Telescope file search" },
 			{ "<leader>w", group = "LSP workspaces" },
 			{ "<leader>x", group = "Trouble diagnostics" },
+			{ "<leader>q", group = "quit /' quose buffers" },
 		})
 	end,
 }

@@ -1,6 +1,20 @@
+local action_state = require("telescope.actions.state")
+
+local delete_buffer = function(prompt_bufnr)
+	local picker = action_state.get_current_picker(prompt_bufnr)
+	local entry = action_state.get_selected_entry()
+
+	if not entry or not entry.bufnr then
+		return
+	end
+
+	picker:delete_selection(function()
+		vim.api.nvim_buf_delete(entry.bufnr, { force = false })
+	end)
+end
 return {
 	"nvim-telescope/telescope.nvim",
-	branch = "0.1.x",
+	version = "*",
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		{
@@ -12,14 +26,30 @@ return {
 	},
 	config = function()
 		local telescope = require("telescope")
-		telescope.setup()
-		telescope.load_extension("lsp_handlers")
-		local builtin = require("telescope.builtin")
-		vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
-		vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
-		vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
-		vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
+		local actions = require("telescope.actions")
+		telescope.setup({
+			pickers = {
+				buffers = {
+					mappings = {
+						i = {
+							["<C-d>"] = delete_buffer,
+						},
+						n = {
+							["d"] = delete_buffer,
+							["<C-d>"] = delete_buffer,
+						},
+					},
+				},
+			},
+		})
 		telescope.load_extension("persisted")
-		vim.keymap.set("n", "<leader>l", "<cmd>Telescope persisted (l as in load)<cr>")
+		telescope.load_extension("lsp_handlers")
 	end,
+	keys = {
+		{ "<leader>ff", "<cmd>Telescope find_files<cr>", { desc = "Telescope find files" } },
+		{ "<leader>fg", "<cmd>Telescope live_grep<cr>", { desc = "Telescope live grep" } },
+		{ "<leader>fb", "<cmd>Telescope buffers<cr>", { desc = "Telescope buffers" } },
+		{ "<leader>fh", "<cmd>Telescope help_tags<cr>", { desc = "Telescope help tags" } },
+		{ "<leader>l", "<cmd>Telescope persisted<cr>", { desc = "l as in load<cr>" } },
+	},
 }

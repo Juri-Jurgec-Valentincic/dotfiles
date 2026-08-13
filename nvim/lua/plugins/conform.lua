@@ -27,11 +27,11 @@ return {
 	},
 	keys = {
 		{
-			"<leader>p",
+			"<leader>=",
 			function()
 				require("conform").format()
 			end,
-			desc = "format current buffer, p for pretty",
+			desc = "format current buffer, = tko k OG vim format",
 		},
 	},
 }
