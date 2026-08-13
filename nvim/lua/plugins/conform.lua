@@ -25,4 +25,13 @@ return {
 			lsp_format = "fallback",
 		},
 	},
+	keys = {
+		{
+			"<leader>p",
+			function()
+				require("conform").format()
+			end,
+			desc = "format current buffer, p for pretty",
+		},
+	},
 }

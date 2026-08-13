@@ -20,6 +20,6 @@ return {
 		vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
 		vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
 		telescope.load_extension("persisted")
-		vim.keymap.set("n", "<leader>l", "<cmd>Telescope persisted<cr>")
+		vim.keymap.set("n", "<leader>l", "<cmd>Telescope persisted (l as in load)<cr>")
 	end,
 }

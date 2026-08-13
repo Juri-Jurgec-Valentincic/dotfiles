@@ -47,3 +47,5 @@ opt.cursorcolumn = true
 
 opt.sessionoptions = "buffers,curdir,folds,globals,tabpages,winpos,winsize"
 vim.keymap.set({ "n", "i" }, "<C-s>", "<cmd>w<cr>", { desc = "Save buffer" })
+vim.keymap.set({ "n", "i" }, "<A-S-s>", "<cmd>wa<cr>", { desc = "Save all buffer" })
+vim.keymap.set({ "n", "i" }, "<A-S-q>", "<cmd>wqa<cr>", { desc = "Save all and quit" })

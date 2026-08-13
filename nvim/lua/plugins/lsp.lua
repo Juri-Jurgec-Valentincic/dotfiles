@@ -172,21 +172,39 @@ return {
 				-- Buffer local mappings.
 				-- See `:help vim.lsp.*` for documentation on any of the below functions
 				local opts = { buffer = ev.buf }
-				vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
-				vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-				vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-				vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
-				vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, opts)
-				vim.keymap.set("n", "<space>wa", vim.lsp.buf.add_workspace_folder, opts)
-				vim.keymap.set("n", "<space>wr", vim.lsp.buf.remove_workspace_folder, opts)
-				vim.keymap.set("n", "<space>wl", function()
+				vim.keymap.set(
+					"n",
+					"<leader>lD",
+					vim.lsp.buf.declaration,
+					{ buffer = ev.buf, desc = "lsp go to dscleration" }
+				)
+				vim.keymap.set(
+					"n",
+					"<leader>ld",
+					vim.lsp.buf.definition,
+					{ buffer = ev.buf, desc = "lsp go to definition" }
+				)
+				vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "Show documentation" })
+				vim.keymap.set("n", "<leader>li", vim.lsp.buf.implementation, { desc = "lsp go to implemntation" })
+				vim.keymap.set("n", "<leader>lh", vim.lsp.buf.signature_help, { desc = "lsp show signature help" })
+				vim.keymap.set("n", "<leader>lr", vim.lsp.buf.references, { desc = "lsp show references" })
+				vim.keymap.set("n", "<space>wa", vim.lsp.buf.add_workspace_folder, { desc = "lsp add buf to worspace" })
+				vim.keymap.set(
+					"n",
+					"<space>wr",
+					vim.lsp.buf.remove_workspace_folder,
+					{ desc = "lsp remove buf from workspace:" }
+				)
+				vim.keymap.set("n", "<leader>wl", function()
 					print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 				end, opts)
-				vim.keymap.set("n", "<space>D", vim.lsp.buf.type_definition, opts)
-				vim.keymap.set("n", "<space>rn", vim.lsp.buf.rename, opts)
-				vim.keymap.set({ "n", "v" }, "<space>ca", vim.lsp.buf.code_action, opts)
-				vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-				vim.keymap.set("n", "<space>f", require("conform").format, opts)
+				vim.keymap.set("n", "<space>lD", vim.lsp.buf.type_definition, { desc = "LSP type_definition" })
+				vim.keymap.set("n", "<space>lr", vim.lsp.buf.rename, { desc = "LSP rename" })
+				vim.keymap.set({ "n", "v" }, "<space>la", vim.lsp.buf.code_action, { desc = "LSP code actions" })
+				vim.keymap.set("n", "<space>lR", function()
+					vim.cmd("checktime")
+					vim.cmd("lsp restart")
+				end, { desc = "LSP restart" })
 			end,
 		})
 	end,
