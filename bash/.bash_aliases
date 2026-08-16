@@ -11,4 +11,4 @@ alias vim='nvim'
 alias smi='sudo make install'
 alias xd='fortune -a | cowthink -f $(find /usr/share/cows -type f | shuf -n 1)'
 alias starwars='telnet towel.blinkenlights.nl'
-alias apt-update="sudo sh -c "apt udate && sudo apt upgrade -y"
+alias apt-update="sudo sh -c 'apt udate && sudo apt upgrade -y'"

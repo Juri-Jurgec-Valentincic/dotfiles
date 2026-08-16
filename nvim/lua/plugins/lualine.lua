@@ -17,9 +17,9 @@ return {
 		})
 		lualine.setup({
 			options = {
-				theme = "gruvbox-material",
+				theme = "powerline_dark",
 			},
-			sections = {
+			winbar = {
 				lualine_a = { "mode" },
 				lualine_b = { "branch", "diff", "diagnostics" },
 				lualine_c = { "filename", { symbols.get, cond = symbols.has } },
@@ -36,7 +36,7 @@ return {
 				lualine_y = { "progress" },
 				lualine_z = { "location", { "datetime", style = "%H:%M⏰" } },
 			},
-			inactive_sections = {
+			inactive_winbar = {
 				lualine_a = {},
 				lualine_b = {},
 				lualine_c = { "filename" },
@@ -45,8 +45,8 @@ return {
 				lualine_z = {},
 			},
 			tabline = {},
-			winbar = {},
-			inactive_winbar = {},
+			sections = {},
+			inactive_sections = {},
 			extensions = {},
 		})
 	end,
