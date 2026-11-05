@@ -1,6 +1,5 @@
-local action_state = require("telescope.actions.state")
-
 local delete_buffer = function(prompt_bufnr)
+	local action_state = require("telescope.actions.state")
 	local picker = action_state.get_current_picker(prompt_bufnr)
 	local entry = action_state.get_selected_entry()
 
