@@ -8,4 +8,4 @@ sudo mkdir -p /usr/local/share/fonts/nerd
 sudo rm -rf /tmp/nerd
 mkdir /tmp/nerd
 unzip ./AnonymousPro.zip -d /tmp/nerd
-sudo cp /tmp/nerd/*.tff /usr/local/share/fonts/nerd
+sudo cp /tmp/nerd/*.ttf /usr/local/share/fonts/nerd
